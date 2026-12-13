@@ -1,0 +1,527 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+/* Import modern professional fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Poppins', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #FAF3E0;
+  color: #2C1810;
+}
+
+/* =====================
+   Custom Theme Variables - Logistics Theme
+===================== */
+:root {
+  --primary-color: #E67E22;      /* Burnt Orange */
+  --primary-dark: #8E5A30;       /* Brown */
+  --accent-color: #F1C40F;       /* Yellow Gold */
+  --background-color: #FAF3E0;   /* Beige/Off-white */
+  --surface-color: #FFFFFF;      /* White */
+  --text-primary: #2C1810;       /* Dark Brown */
+  --text-secondary: #5D4037;     /* Medium Brown */
+  --success-color: #27AE60;      /* Green */
+  --warn-color: #E74C3C;         /* Red */
+  --info-color: #3498DB;         /* Blue */
+  --border-color: #D7CCC8;       /* Light Brown */
+  --shadow-color: rgba(142, 90, 48, 0.1);
+}
+
+/* =====================
+   Global Layout - Fullscreen
+===================== */
+.app-container {
+  width: 100vw;
+  min-height: 100vh;
+  background: var(--background-color);
+}
+
+.page-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =====================
+   Cards & Buttons - Logistics Theme
+===================== */
+.mat-mdc-card {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px var(--shadow-color) !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+.mat-mdc-card:hover {
+  box-shadow: 0 16px 48px rgba(142, 90, 48, 0.2) !important;
+  transform: translateY(-4px);
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.5px !important;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--primary-color) !important;
+  color: white !important;
+}
+
+.mat-mdc-raised-button.mat-primary:hover {
+  background-color: var(--primary-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(230, 126, 34, 0.4);
+}
+
+.mat-mdc-raised-button.mat-accent {
+  background-color: var(--accent-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-raised-button.mat-accent:hover {
+  background-color: #F39C12 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(241, 196, 15, 0.4);
+}
+
+/* =====================
+   Forms - Logistics Theme
+===================== */
+.mat-mdc-form-field {
+  width: 100% !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  border-radius: 12px !important;
+  background: var(--surface-color);
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  border-color: var(--primary-color);
+}
+
+.mat-mdc-form-field-label {
+  color: var(--text-secondary) !important;
+}
+
+.mat-mdc-input-element {
+  color: var(--text-primary) !important;
+  font-family: 'Inter', sans-serif;
+}
+
+/* =====================
+   Custom Feedback Messages - Logistics Theme
+===================== */
+.success-message {
+  color: var(--success-color);
+  background-color: rgba(39, 174, 96, 0.1);
+  border: 2px solid var(--success-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+.error-message {
+  color: var(--warn-color);
+  background-color: rgba(231, 76, 60, 0.1);
+  border: 2px solid var(--warn-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+.info-message {
+  color: var(--info-color);
+  background-color: rgba(52, 152, 219, 0.1);
+  border: 2px solid var(--info-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+/* =====================
+   Loading Spinner
+===================== */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+/* =====================
+   Form Sections
+===================== */
+.form-section {
+  margin-bottom: 32px;
+}
+
+.form-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+}
+
+/* =====================
+   Tables - Logistics Theme
+===================== */
+.mat-mdc-table {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px var(--shadow-color);
+  background: var(--surface-color);
+}
+
+.mat-mdc-header-row {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+}
+
+.mat-mdc-header-cell {
+  color: white !important;
+  font-weight: 600 !important;
+  font-family: 'Inter', sans-serif;
+}
+
+.mat-mdc-row:hover {
+  background-color: rgba(230, 126, 34, 0.05);
+}
+
+/* =====================
+   Status Badge - Logistics Theme
+===================== */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.status-new {
+  background-color: rgba(52, 152, 219, 0.1);
+  color: var(--info-color);
+  border: 1px solid var(--info-color);
+}
+
+.status-booked {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.status-in_transit {
+  background-color: rgba(241, 196, 15, 0.1);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+}
+
+.status-delivered {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.status-cancelled {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--warn-color);
+  border: 1px solid var(--warn-color);
+}
+
+.status-scheduled {
+  background-color: rgba(230, 126, 34, 0.1);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.status-picked_up {
+  background-color: rgba(39, 174, 96, 0.1);
+  color: var(--success-color);
+  border: 1px solid var(--success-color);
+}
+
+.status-assigned {
+  background-color: rgba(52, 152, 219, 0.1);
+  color: var(--info-color);
+  border: 1px solid var(--info-color);
+}
+
+/* =====================
+   Glassmorphism Utility
+===================== */
+.glass-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px var(--shadow-color);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* =====================
+   Reusable Grid Helpers
+===================== */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-2-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4-col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-1-col {
+  grid-template-columns: 1fr;
+}
+
+/* =====================
+   Typography - Logistics Theme
+===================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p, span, div {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* =====================
+   Navigation & Header
+===================== */
+.navbar, .mat-toolbar {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+  color: white !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1000 !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(142, 90, 48, 0.3);
+}
+
+.navbar-brand, .brand-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* =====================
+   Responsive Design - Fullscreen
+===================== */
+@media (max-width: 1200px) {
+  .page-container {
+    padding: 20px;
+  }
+  
+  .form-container {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+  
+  .form-container {
+    padding: 16px;
+  }
+  
+  .mat-mdc-card {
+    margin: 8px;
+  }
+  
+  .grid-2-col,
+  .grid-3-col,
+  .grid-4-col {
+    grid-template-columns: 1fr;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: 12px;
+  }
+  
+  .form-container {
+    padding: 12px;
+  }
+}
+
+/* =====================
+   Animations - Logistics Theme
+===================== */
+.fade-in {
+  animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================
+   Scrollbar Styling - Logistics Theme
+===================== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  border-radius: 6px;
+  border: 2px solid var(--background-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+}
+
+/* =====================
+   Utility Classes
+===================== */
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.text-accent {
+  color: var(--accent-color) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.bg-secondary {
+  background-color: var(--primary-dark) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent-color) !important;
+}
+
+.bg-surface {
+  background-color: var(--surface-color) !important;
+}
+
+.border-primary {
+  border-color: var(--primary-color) !important;
+}
+
+.shadow-primary {
+  box-shadow: 0 8px 24px var(--shadow-color) !important;
+}
